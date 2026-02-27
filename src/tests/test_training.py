@@ -2,6 +2,8 @@
 
 from pathlib import Path
 import subprocess
+import streamlit as st
+
 
 def test_create_model():
     """

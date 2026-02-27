@@ -37,8 +37,9 @@ def train_data():
 
     # Analyse statistique avec Ydata
     profil = ProfileReport(df, title="Breast Cancer Dataset", explorative=True)
+    
 
-    # Séparation des données en X et y
+    # Séparation des données en X et y 
     X = df.iloc[:,:-1]
     y = df.iloc[:,-1]
 

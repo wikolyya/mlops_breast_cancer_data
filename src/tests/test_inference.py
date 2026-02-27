@@ -1,5 +1,6 @@
 from src.mlops_tp.inference import predict, predict_proba
 from sklearn.datasets import load_breast_cancer
+import streamlit as st
 
 def returns_known_class():
     """

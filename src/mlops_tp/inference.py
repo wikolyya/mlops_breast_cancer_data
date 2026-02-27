@@ -2,7 +2,7 @@ import joblib
 import pandas as pd
 from pathlib import Path
 
-# ------------ CONSTANTES ------------ #
+# ------------ CONSTANTES -------------- #
 MODEL_PATH = Path("src/mlops_tp/artifacts/model.joblib")
 
 CLASS_MAPPING = {

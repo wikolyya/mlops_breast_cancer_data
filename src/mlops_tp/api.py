@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import time
 
-# API pour le TP MLOps pour utiliserfr notre modèle depuis n'importe ou 
+# API pour le TP MLOps pour utiliserfr notre modèle depuis n'importe ou   
 
 app = FastAPI(
     title="MLOps API",
