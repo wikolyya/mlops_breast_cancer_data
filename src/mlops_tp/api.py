@@ -3,19 +3,15 @@ from src.mlops_tp.inference import predict, predict_proba
 import json
 from pathlib import Path
 import time
+from config import FEATURE_SCHEMA_PATH, MODEL_VERSION
 
-# API pour le TP MLOps pour utiliserfr notre modèle depuis n'importe ou   
+# API pour le TP MLOps pour utiliserfr notre modèle depuis n'importe ou  
 
 app = FastAPI(
     title="MLOps API",
     description="API REST pour modèle de classification",
     version="1.0.0"
 )
-
-# --------------- COnstantes ---------------
-
-FEATURE_SCHEMA_PATH = Path("src/mlops_tp/artifacts/feature_schema.json")
-MODELE_VERSION = "1.0.0"
 # -------------------- GET /health -----------------
 # Vérifie que le service fonctionne
 @app.get("/health")
@@ -33,7 +29,7 @@ def metadata():
         "task": schema["task"],
         "features": schema["features"],
         "target": schema["target"],
-        "model_version": "1.0.0"
+        "model_version": MODEL_VERSION
     }
 
 # ----------------- POST /predict -------------------

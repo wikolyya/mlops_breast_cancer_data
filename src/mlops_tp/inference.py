@@ -1,15 +1,7 @@
 import joblib
 import pandas as pd
 from pathlib import Path
-
-# ------------ CONSTANTES -------------- #
-MODEL_PATH = Path("src/mlops_tp/artifacts/model.joblib")
-
-CLASS_MAPPING = {
-    1: "yes",
-    0: "no"
-}
-
+from config import MODEL_PATH, CLASS_MAPPING
 # Chargement ud modèle en une fois
 model = joblib.load(MODEL_PATH)
 

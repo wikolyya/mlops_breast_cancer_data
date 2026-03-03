@@ -22,6 +22,9 @@ from datetime import datetime, timezone
 # ----- Front end ------- #
 import streamlit as st 
 
+# ---- COnfiguration ---- #
+from config import RANDOM_STATE, TRAIN_SIZE, VAL_SIZE, TEST_SIZE, TARGET, ARTIFACTS_DIR, TASK_TYPE
+
 import joblib
 
 #  ============ Séparation en ensemble de train/test/validation ==========  # 
@@ -30,8 +33,6 @@ def train_data():
     """
     Fonction streamlit permettant l'affichage du rendu d'apprentissage
     """
-    RANDOM_STATE = 42  # gérer le hasard
-    TARGET = "target"
 
     df = (load_breast_cancer(as_frame=True))['frame']
 
@@ -40,8 +41,8 @@ def train_data():
     
 
     # Séparation des données en X et y 
-    X = df.iloc[:,:-1]
-    y = df.iloc[:,-1]
+    X = df.drop(columns=[TARGET])
+    y = df[TARGET]
 
     # Première séparation entre ensemble de train et les autres 70% / 30 %
     X_train, X_temp, y_train, y_temp = train_test_split(
@@ -56,21 +57,35 @@ def train_data():
         stratify=y_temp,
         random_state=RANDOM_STATE
     )
+    
+    def file_exists(file_name):
+        """
+        Permet de vérifier si un fichier exists
+        """
+        path = ARTIFACTS_DIR / file_name
+        file_exists = path.exists()
+        
+        if file_exists:
+            st.success(f"Fichier {file_name} crée avec succès.")
+        else:
+            st.error(f"Erreur: Fichier {file_name} non créée")
 
-    # ------- run_info.json ----- #
+    # ------- run_info.json ------ #
     run_info = {
-        "dataset": "load_breast_cancer",
+        "dataset": {
+            "name": "load_breast_cancer",
+            "source": "https://www.kaggle.com/datasets/uciml/breast-cancer-wisconsin-data"
+        },
         "shape": list(df.shape),
         "target": TARGET,
-        "split": {"train" : 0.7,"validation" : 0.15,"test" : 0.15},
+        "split": {"train" : TRAIN_SIZE,"validation" : VAL_SIZE,"test" : TEST_SIZE},
         "random_state" : RANDOM_STATE  
     }
 
-    # Path du directory
-    ARTIFACTS_DIR = Path("src/mlops_tp/artifacts")
     with open(ARTIFACTS_DIR / "run_info.json", "w") as f:
         json.dump(run_info, f, indent=4)
         
+    file_exists("run_info.json")   
 
     # =================== Pipeline ==================== #
 
@@ -110,7 +125,7 @@ def train_data():
     feature_schema = {
         "features" : list(X.columns),
         "target" : TARGET,
-        "task": "classification"
+        "task": TASK_TYPE
     }
 
     with open(ARTIFACTS_DIR / "feature_schema", "w") as f:

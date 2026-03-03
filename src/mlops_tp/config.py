@@ -1,0 +1,34 @@
+from pathlib import Path
+
+# ==================== CONFIG.PY =======================# 
+# Configuration de toutes les constantes utilisées au cours du projet
+# ======================================================#
+
+
+FEATURE_SCHEMA_PATH = Path("src/mlops_tp/artifacts/feature_schema.json")
+
+# Paramètres du split
+TRAIN_SIZE = 0.70
+VAL_SIZE = 0.15
+TEST_SIZE = 0.15
+RANDOM_STATE = 42
+
+# Métadonnées du modèle 
+MODEL_VERSION = "1.0.0"
+TASK_TYPE = "classification"
+TARGET = "target"
+
+CLASS_MAPPING = {
+    1: "yes",
+    0: "no"
+}
+
+
+# FIchiers artéfacts
+ARTIFACTS_DIR = Path("src/mlops_tp/artifacts")
+MODEL_PATH = ARTIFACTS_DIR / "model.joblib"
+METRICS_PATH = ARTIFACTS_DIR / "metrics.json"
+SCHEMA_PATH = ARTIFACTS_DIR / "featture_schema.joblib"
+RUN_INFO_PATH = ARTIFACTS_DIR / "run_info.json"
+    
+
