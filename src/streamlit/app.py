@@ -1,5 +1,8 @@
 import streamlit as st
 import mlops_tp
+from mlops_tp.config import df
+from stats import app_stats
+from univbiv import app_univbiv
 
 st.set_page_config(page_title="Projet MLOps")
 
@@ -22,12 +25,10 @@ if page == "Accueil":
               """)
     
 elif page == "Stats":
-    st.title("Statistiques descriptives")
-    st.write("Contenu à venir...")
+    app_stats(df)
     
 elif page == "Univariée/Bivariée":
-    st.title("Analyse univariée et bivariée")
-    st.write("Contenu à venir...")
+    app_univbiv(df)
     
 elif page == "Modèle":
     st.title("Performance et éxecution du modèle de ML")
