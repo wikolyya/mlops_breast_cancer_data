@@ -5,7 +5,7 @@ import streamlit as st
 def returns_known_class():
     """
     Fonction vérifiant si predict de inference.py
-    renvoie une classe connue
+    renvoie une classe connue 
     """
     data = load_breast_cancer(as_frame=True)
     X = data.data

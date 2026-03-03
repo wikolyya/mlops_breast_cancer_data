@@ -7,7 +7,7 @@ import streamlit as st
 
 def test_create_model():
     """
-    Fonction qui teste si le modele généré dans train.py se crée
+    Fonction qui teste si le modele généré dans train.py se créée
     """
     
     subprocess.run(
