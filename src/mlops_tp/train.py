@@ -4,7 +4,6 @@ import pandas as pd
 import numpy as np
 import json
 from sklearn.model_selection import  train_test_split
-from sklearn.datasets import load_breast_cancer
 from pathlib import Path
 from ydata_profiling import ProfileReport 
 
@@ -23,7 +22,7 @@ from datetime import datetime, timezone
 import streamlit as st 
 
 # ---- COnfiguration ---- #
-from config import RANDOM_STATE, TRAIN_SIZE, VAL_SIZE, TEST_SIZE, TARGET, ARTIFACTS_DIR, TASK_TYPE
+from config import RANDOM_STATE, TRAIN_SIZE, VAL_SIZE, TEST_SIZE, TARGET, ARTIFACTS_DIR, TASK_TYPE, df
 
 import joblib
 
@@ -33,12 +32,6 @@ def train_data():
     """
     Fonction streamlit permettant l'affichage du rendu d'apprentissage
     """
-
-    df = (load_breast_cancer(as_frame=True))['frame']
-
-    # Analyse statistique avec Ydata
-    profil = ProfileReport(df, title="Breast Cancer Dataset", explorative=True)
-    
 
     # Séparation des données en X et y 
     X = df.drop(columns=[TARGET])

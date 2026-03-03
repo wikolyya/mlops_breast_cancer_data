@@ -1,13 +1,19 @@
 from pathlib import Path
+from sklearn.datasets import load_breast_cancer
 
 # ==================== CONFIG.PY =======================# 
 # Configuration de toutes les constantes utilisées au cours du projet
 # ======================================================#
 
 
+# ----- Path de la dataset ---- #
+
+df = (load_breast_cancer(as_frame=True))['frame']
+
+# Schema
 FEATURE_SCHEMA_PATH = Path("src/mlops_tp/artifacts/feature_schema.json")
 
-# Paramètres du split
+# Paramètres du split 
 TRAIN_SIZE = 0.70
 VAL_SIZE = 0.15
 TEST_SIZE = 0.15
@@ -23,12 +29,9 @@ CLASS_MAPPING = {
     0: "no"
 }
 
-
 # FIchiers artéfacts
 ARTIFACTS_DIR = Path("src/mlops_tp/artifacts")
 MODEL_PATH = ARTIFACTS_DIR / "model.joblib"
 METRICS_PATH = ARTIFACTS_DIR / "metrics.json"
 SCHEMA_PATH = ARTIFACTS_DIR / "featture_schema.joblib"
 RUN_INFO_PATH = ARTIFACTS_DIR / "run_info.json"
-    
-
