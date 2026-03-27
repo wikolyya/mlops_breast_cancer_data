@@ -2,7 +2,7 @@ FROM python:3.13
 WORKDIR /src/mlops_tp
 
 # Application dependencies
-COPY src/mlops_tp/requierements.txt .
+COPY requierements.txt ./
 RUN pip install --no-cache-dir -r requierements.txt
 
 # Copy source code
