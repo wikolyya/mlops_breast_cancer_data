@@ -9,3 +9,4 @@ pytest
 httpx
 streamlit
 ydata_profiling
+mlflow
