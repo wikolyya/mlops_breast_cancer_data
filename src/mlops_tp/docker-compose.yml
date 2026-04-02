@@ -9,5 +9,7 @@ services:
       -"8080.8080"
     volumes:
       - ./src/mlops_tp/:app
+    environment:
+      - PORT=8080
     restart: unless-stopped
     
