@@ -24,9 +24,10 @@ MODEL_VERSION = "1.0.0"
 TASK_TYPE = "classification"
 TARGET = "target"
 
+# Mapping des classes : bénin ou malins
 CLASS_MAPPING = {
-    1: "yes",
-    0: "no"
+    1: "malignant",
+    0: "benign"
 }
 
 # FIchiers artéfacts

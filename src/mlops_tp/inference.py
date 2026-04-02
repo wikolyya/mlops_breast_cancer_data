@@ -8,15 +8,14 @@ model = joblib.load(MODEL_PATH)
 # ----------- FONCTIONS -------------- #
 def predict(input_data: dict):
     """
-    Renvoie une classe
-
+    Renvoie la classe prédite (label string) pour une observation.
     Args:
         input_data (dict): contient une observation
     """
     
     df = pd.DataFrame([input_data])
     pred = model.predict(df)[0]
-    return pred
+    return CLASS_MAPPING[int(pred)]
 
 def predict_proba(input_data: dict):
     """
