@@ -1,9 +1,27 @@
 # Environnement virtuel
 .venv/
+venv/
+env/
+
+# Secrets — NE JAMAIS COMMITTER !!!
+.env
+
+# Artefacts ML (générés par train.py, trop lourds pour git)
+src/mlops_tp/artifacts/model.joblib
+
+# MLflow
+mlruns/
 
 # Python
 __pycache__/
-*.pyc
+*.py[cod]
+*.egg-info/
+dist/
+build/
 
-# Données à ne pas versionner 
-*.csv
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
