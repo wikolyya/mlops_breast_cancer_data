@@ -1,5 +1,7 @@
 # mlops_breast_cancer_data
-Projet réalisé dans le cadre universitaire, pour le cours de Génie Logiciel/ MLOps
+
+API REST de machine learning pour la classification de tumeurs mammaires (bénigne / maligne),
+développée dans le cadre du cours IA et Génie Logiciel MLOps.
 
 **Breast Cancer Wisconsin (Diagnostic)** est une dataset créée par William Wolberg, Olvi Mangasarian, Nick Street et W. Street. Elle a été donnée le 31/10/1995. Sur UCI, il est composé de deux fichiers :
 - wdbc.data, taille de 121 K
