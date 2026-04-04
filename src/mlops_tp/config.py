@@ -23,6 +23,8 @@ RANDOM_STATE = 42
 MODEL_VERSION = "1.0.0"
 TASK_TYPE = "classification"
 TARGET = "target"
+LOGISTIC_REGRESSION = "LogisticRegression"
+RANDOM_FOREST = "RandomForest"
 
 # Mapping des classes : bénin ou malins
 CLASS_MAPPING = {
