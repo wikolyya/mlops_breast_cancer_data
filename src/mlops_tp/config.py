@@ -32,9 +32,12 @@ CLASS_MAPPING = {
     0: "benign"
 }
 
+# Debug
+BASE_DIR = Path(__file__).resolve().parent
+
 # FIchiers artéfacts
-ARTIFACTS_DIR = Path("src/mlops_tp/artifacts")
+ARTIFACTS_DIR = BASE_DIR / "artifacts"
 MODEL_PATH = ARTIFACTS_DIR / "model.joblib"
 METRICS_PATH = ARTIFACTS_DIR / "metrics.json"
-SCHEMA_PATH = ARTIFACTS_DIR / "featture_schema.joblib"
+SCHEMA_PATH = ARTIFACTS_DIR / "featture_schema.json"
 RUN_INFO_PATH = ARTIFACTS_DIR / "run_info.json"
