@@ -209,47 +209,47 @@ class Trainer:
 
 
     # ======================== RUN ========================== #
-def run(self):
-    """
-    Lance un entraînement avec suivi MLflow.
-    Enregistre les artefacts et les métriques.
-    """
-    from datetime import datetime
+    def run(self):
+        """
+        Lance un entraînement avec suivi MLflow.
+        Enregistre les artefacts et les métriques.
+        """
+        from datetime import datetime
 
-    run_name = f"run_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
-    mlflow.set_experiment("mlops_tp_breast_cancer")
+        run_name = f"run_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
+        mlflow.set_experiment("mlops_tp_breast_cancer")
 
-    with mlflow.start_run(run_name=run_name):
+        with mlflow.start_run(run_name=run_name):
 
-        # Log tous les paramètres de configuration dans MLflow -- 
-        mlflow.log_param("model_type", self.config.get("model_type", "LogisticRegression"))
-        mlflow.log_param("random_state", self.config["RANDOM_STATE"])
-        mlflow.log_param("train_size", self.config["TRAIN_SIZE"])
-        mlflow.log_param("C", self.config.get("C", 1.0))
-        mlflow.log_param("n_estimators", self.config.get("n_estimators", 100))
-        mlflow.log_param("max_iter", self.config.get("max_iter", 1000))
+            # Log tous les paramètres de configuration dans MLflow -- 
+            mlflow.log_param("model_type", self.config.get("model_type", "LogisticRegression"))
+            mlflow.log_param("random_state", self.config["RANDOM_STATE"])
+            mlflow.log_param("train_size", self.config["TRAIN_SIZE"])
+            mlflow.log_param("C", self.config.get("C", 1.0))
+            mlflow.log_param("n_estimators", self.config.get("n_estimators", 100))
+            mlflow.log_param("max_iter", self.config.get("max_iter", 1000))
 
-        # Séparation des données, construction de la pipeline et entraînement --
-        X_train, X_val, X_test, y_train, y_val, y_test = self.split_data()
-        self.build_pipeline(X_train)
-        self.train(X_train, y_train)
+            # Séparation des données, construction de la pipeline et entraînement --
+            X_train, X_val, X_test, y_train, y_val, y_test = self.split_data()
+            self.build_pipeline(X_train)
+            self.train(X_train, y_train)
 
-        # Evaluation ---
-        metrics = self.evaluate(X_val, y_val)
-        mlflow.log_metric("accuracy", metrics["accuracy"])
-        mlflow.log_metric("f1_score", metrics["f1_score"])
+            # Evaluation ---
+            metrics = self.evaluate(X_val, y_val)
+            mlflow.log_metric("accuracy", metrics["accuracy"])
+            mlflow.log_metric("f1_score", metrics["f1_score"])
 
-        # SAuvegarde fixe API ----
-        X = self.df.drop(columns=[self.config["TARGET"]])
-        self.save_artifacts(metrics, X)
+            # SAuvegarde fixe API ----
+            X = self.df.drop(columns=[self.config["TARGET"]])
+            self.save_artifacts(metrics, X)
 
-        # Log dans mlflow ---
-        mlflow.log_artifact(str(self.config["ARTIFACTS_DIR"] / "metrics.json"))
-        mlflow.log_artifact(str(self.config["ARTIFACTS_DIR"] / "feature_schema.json"))
-        mlflow.log_artifact(str(self.config["ARTIFACTS_DIR"] / "run_info.json"))
-        mlflow.sklearn.log_model(self.model, "model")
+            # Log dans mlflow ---
+            mlflow.log_artifact(str(self.config["ARTIFACTS_DIR"] / "metrics.json"))
+            mlflow.log_artifact(str(self.config["ARTIFACTS_DIR"] / "feature_schema.json"))
+            mlflow.log_artifact(str(self.config["ARTIFACTS_DIR"] / "run_info.json"))
+            mlflow.sklearn.log_model(self.model, "model")
 
-    return metrics
+        return metrics
 
     # ======================== MAIN ========================== #
 if __name__ == "__main__":
