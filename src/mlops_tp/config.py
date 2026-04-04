@@ -36,5 +36,5 @@ BASE_DIR = Path(__file__).resolve().parent
 ARTIFACTS_DIR = BASE_DIR / "artifacts"
 MODEL_PATH = ARTIFACTS_DIR / "model.joblib"
 METRICS_PATH = ARTIFACTS_DIR / "metrics.json"
-SCHEMA_PATH = ARTIFACTS_DIR / "featture_schema.json"
+FEATURE_SCHEMA_PATH = ARTIFACTS_DIR / "feature_schema.json"
 RUN_INFO_PATH = ARTIFACTS_DIR / "run_info.json"
