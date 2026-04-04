@@ -25,15 +25,9 @@ def predict_proba(input_data: dict):
         input_data (dict): une observation
     """
     df = pd.DataFrame([input_data])
-
-    pred_class = model.predict(df)[0]
     proba = model.predict_proba(df)[0]
 
-    prediction_label = CLASS_MAPPING[pred_class]
-
-    proba_dict = {
+    return {
         CLASS_MAPPING[i]: float(p)
         for i, p in enumerate(proba)
     }
-
-    return prediction_label, proba_dict
