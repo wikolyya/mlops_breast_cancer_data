@@ -10,9 +10,6 @@ from sklearn.datasets import load_breast_cancer
 
 df = (load_breast_cancer(as_frame=True))['frame']
 
-# Schema
-FEATURE_SCHEMA_PATH = Path("src/mlops_tp/artifacts/feature_schema.json")
-
 # Paramètres du split 
 TRAIN_SIZE = 0.70
 VAL_SIZE = 0.15

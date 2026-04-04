@@ -209,97 +209,47 @@ class Trainer:
 
 
     # ======================== RUN ========================== #
-    def run(self):
-        """
-        Lance un entraînement avec suivi MLflow.
-        Enregistre les artefacts et les métriques.
-        """
+def run(self):
+    """
+    Lance un entraînement avec suivi MLflow.
+    Enregistre les artefacts et les métriques.
+    """
+    from datetime import datetime
 
-        from datetime import datetime
+    run_name = f"run_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
+    mlflow.set_experiment("mlops_tp_breast_cancer")
 
-        # -----------------------------
-        # Créer un nom unique pour le run
-        # -----------------------------
-        run_name = f"run_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
-        mlflow.set_experiment("mlops_tp_breast_cancer")
+    with mlflow.start_run(run_name=run_name):
 
-        # Créer un dossier artifacts unique pour ce run
-        ARTIFACTS_DIR = self.config["ARTIFACTS_DIR"] / run_name
-        ARTIFACTS_DIR.mkdir(parents=True, exist_ok=True)
+        # Log tous les paramètres de configuration dans MLflow -- 
+        mlflow.log_param("model_type", self.config.get("model_type", "LogisticRegression"))
+        mlflow.log_param("random_state", self.config["RANDOM_STATE"])
+        mlflow.log_param("train_size", self.config["TRAIN_SIZE"])
+        mlflow.log_param("C", self.config.get("C", 1.0))
+        mlflow.log_param("n_estimators", self.config.get("n_estimators", 100))
+        mlflow.log_param("max_iter", self.config.get("max_iter", 1000))
 
-        with mlflow.start_run(run_name=run_name):
-            # -----------------------------
-            # Logger tous les paramètres
-            # -----------------------------
-            mlflow.log_param("model_type", self.config.get("model_type", "LogisticRegression"))
-            mlflow.log_param("random_state", self.config["RANDOM_STATE"])
-            mlflow.log_param("train_size", self.config["TRAIN_SIZE"])
-            mlflow.log_param("C", self.config.get("C", 1.0))
-            mlflow.log_param("n_estimators", self.config.get("n_estimators", 100))
-            mlflow.log_param("max_iter", self.config.get("max_iter", 1000))
+        # Séparation des données, construction de la pipeline et entraînement --
+        X_train, X_val, X_test, y_train, y_val, y_test = self.split_data()
+        self.build_pipeline(X_train)
+        self.train(X_train, y_train)
 
-            # -----------------------------
-            # Split des données
-            # -----------------------------
-            X_train, X_val, X_test, y_train, y_val, y_test = self.split_data()
+        # Evaluation ---
+        metrics = self.evaluate(X_val, y_val)
+        mlflow.log_metric("accuracy", metrics["accuracy"])
+        mlflow.log_metric("f1_score", metrics["f1_score"])
 
-            # -----------------------------
-            # Construction et entraînement du modèle
-            # -----------------------------
-            self.build_pipeline(X_train)
-            self.train(X_train, y_train)
+        # SAuvegarde fixe API ----
+        X = self.df.drop(columns=[self.config["TARGET"]])
+        self.save_artifacts(metrics, X)
 
-            # -----------------------------
-            # Évaluation
-            # -----------------------------
-            metrics = self.evaluate(X_val, y_val)
-            mlflow.log_metric("accuracy", metrics["accuracy"])
-            mlflow.log_metric("f1_score", metrics["f1_score"])
+        # Log dans mlflow ---
+        mlflow.log_artifact(str(self.config["ARTIFACTS_DIR"] / "metrics.json"))
+        mlflow.log_artifact(str(self.config["ARTIFACTS_DIR"] / "feature_schema.json"))
+        mlflow.log_artifact(str(self.config["ARTIFACTS_DIR"] / "run_info.json"))
+        mlflow.sklearn.log_model(self.model, "model")
 
-            # -----------------------------
-            # Sauvegarde du modèle et artefacts
-            # -----------------------------
-            joblib.dump(self.model, ARTIFACTS_DIR / "model.joblib")
-
-            with open(ARTIFACTS_DIR / "metrics.json", "w") as f:
-                json.dump(metrics, f, indent=4)
-
-            X = self.df.drop(columns=[self.config["TARGET"]])
-            feature_schema = {
-                "features": list(X.columns),
-                "target": self.config["TARGET"],
-                "task": self.config["TASK_TYPE"]
-            }
-            with open(ARTIFACTS_DIR / "feature_schema.json", "w") as f:
-                json.dump(feature_schema, f, indent=4)
-
-            run_info = {
-                "dataset": {
-                    "name": "load_breast_cancer",
-                    "source": "sklearn.datasets.load_breast_cancer"
-                },
-                "shape": list(self.df.shape),
-                "target": self.config["TARGET"],
-                "split": {
-                    "train": self.config["TRAIN_SIZE"],
-                    "validation": self.config["VAL_SIZE"],
-                    "test": self.config["TEST_SIZE"]
-                },
-                "random_state": self.config["RANDOM_STATE"]
-            }
-            with open(ARTIFACTS_DIR / "run_info.json", "w") as f:
-                json.dump(run_info, f, indent=4)
-
-            # -----------------------------
-            # Log artefacts dans MLflow
-            # -----------------------------
-            mlflow.log_artifact(str(ARTIFACTS_DIR / "metrics.json"))
-            mlflow.log_artifact(str(ARTIFACTS_DIR / "feature_schema.json"))
-            mlflow.log_artifact(str(ARTIFACTS_DIR / "run_info.json"))
-            mlflow.sklearn.log_model(self.model, "model")
-
-        return metrics
-    
+    return metrics
 
     # ======================== MAIN ========================== #
 if __name__ == "__main__":
