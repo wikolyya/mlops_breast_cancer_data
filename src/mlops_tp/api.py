@@ -1,4 +1,3 @@
-from src.mlops_tp.inference import predict, predict_proba
 import json
 from pathlib import Path
 import time
