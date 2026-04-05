@@ -13,4 +13,7 @@ Elle possède 30 features réelles pour 569 instances.
 
 
 Lien Render : https://mlops-breast-cancer-data.onrender.com/docs
-Lancer streamlit : streamlit run src\streamlit\app.py
+
+Lien Streamlit : https://mlopsbreastcancerdata-garhzvhqugoxvjdyhqrytx.streamlit.app/
+
+Lancer streamlit en local : streamlit run src\streamlit\app.py
