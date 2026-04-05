@@ -41,11 +41,11 @@ def test_split_shapes():
     total = len(X_train) + len(X_val) + len(X_test)
     assert total == len(df)
 
-    # On s'assure que la taille du train est plus grande que celle de val 
-    #assert len(X_train) > len(X_val)
+    # CORRECTION DE L'ERREUR : On s'assure que la taille du train est plus grande que celle de val 
+    assert len(X_train) > len(X_val)
 
     # TEST CI : On provoque une erreur ici
-    assert len(X_train) == len(X_val)
+    # assert len(X_train) == len(X_val)
 
     # Avec des tailles impaires, il peut y avoir une différence de 1 entre val et test, mais pas plus
     assert abs(len(X_val) - len(X_test)) <= 1
