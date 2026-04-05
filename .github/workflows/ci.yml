@@ -1,0 +1,58 @@
+name: CI/CD Pipeline
+on:
+  push:
+    branches:
+      - main
+      - development
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  # ==================== CI : Tests & Build ====================
+  ci:
+    name: Tests & Build Docker
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout du code
+        uses: actions/checkout@v4
+
+      - name: Installation de Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Cache des dépendances pip
+        uses: actions/cache@v4
+        with:
+          # ==== Cache des dépendances pip ==== #
+          path: ~/.cache/pip
+
+          # ===== Clé de cache basée sur le hash du fichier requirements.txt ===== #
+          key: ${{ runner.os }}-pip-${{ hashFiles('requirements.txt') }}
+          restore-keys: |
+            ${{ runner.os }}-pip-
+
+      # ==== Installation des dépendances pip ==== #
+      - name: Installation des dépendances
+        run: pip install -r requirements.txt
+
+      # ==== Entraînement du modèle (génération des artefacts) ==== #
+      - name: Entraînement du modèle
+        run: |
+          cd src/mlops_tp
+          python train.py
+
+      # ==== Exécution des tests pytest ==== #
+      # -v pour verbose et --tb=short pour une trace d'erreur plus concise
+      - name: Exécution des tests pytest
+        run: |
+          cd src/mlops_tp
+          python -m pytest ../../tests/ -v --tb=short
+
+      # ==== Build de l'image Docker ==== #
+      - name: Build de l'image Docker
+        run: docker build -t mlops-api:${{ github.sha }} .
+
+
