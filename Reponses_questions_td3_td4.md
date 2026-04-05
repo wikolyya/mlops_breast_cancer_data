@@ -1,5 +1,34 @@
 Questions MLFlow :
 
+1. Une expérience dans MLFLow est un dossier crée afin de stocker tous nos runs afin de faciliter la comparaison entre chaque runs. 
+
+2. Un run est une exécution unique d'un entraînement au sein d'une expérience. Chaque fois que train est lancé, on a un nouveau run créée avec ses propres paramètres, métriques et artefacts. 
+
+3. Différence entre paramètre, métrique et artéfact: 
+ - Un paramère est une valeur de configuration qui est fixée avant l'entraînement
+ - Une métrique est une valeur mesurée après l'entraînement pour évaluer ses performances commme l'accuracy, le f1-score etc. 
+ - Un artefact est un fichier qui est produit pendant ou après l'entraînement comme metrics.json qui contient toutes les valeurs des métriques calculées après l'entraînement. 
+
+4. Paramètres :
+
+model_type : type de modèle utilisé
+C — paramètre de régularisation de la régression logistique
+random_state : graine aléatoire pour la reproductibilité
+estimators 
+
+Métriques :
+
+accuracy : proportion de prédictions correctes
+f1_score : équilibre entre précision et rappel, utile car le dataset est légèrement déséquilibré
+
+Artefacts :
+
+model.joblib : le pipeline complet entraîné, prêt pour l'inférence
+feature_schema.json : le schéma des features attendues par l'API
+metrics.json : le résumé des métriques après entraînement
+
+
+
 22. Les différentes configurations sont les suivantes : 
 Run 1 : modèle LogisticRegression avec C=1.0
 Run 2 : modèle RandomForest avec n_estimators=100
@@ -17,6 +46,7 @@ Run 4 : LogisticRegression avec C=0.1
 27. Non, l'accuracy peut pas exemple être trompeuse notamment en cas de déséquilibre des classes. Même si le F1-score apporte une vision plus globale, il est important d'analyser avec plusieurs métriques afin de bien comprendre comment agit le modèle.
 
 28. Je retiendrai le RandomForest avec n=100 estimators en raison de la latence plus courte. 
+
 
 
 TP4 : Questions CI/CD

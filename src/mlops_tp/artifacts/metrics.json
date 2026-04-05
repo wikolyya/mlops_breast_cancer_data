@@ -1,6 +1,8 @@
 {
     "accuracy": 0.9882,
     "f1_score": 0.9883,
-    "timestamp": "2026-04-05T08:18:01.470929+00:00",
+    "roc_auc": 0.9906,
+    "model_type": "LogisticRegression",
+    "timestamp": "2026-04-05T13:01:16.739812+00:00",
     "model_version": "1.0.0"
 }

@@ -1,9 +1,11 @@
-from ydata_profiling import ProfileReport
+import os
 import sys
+from pathlib import Path
+
+
+sys.path.insert(0, str(Path(__file__).parent.parent / "mlops_tp"))
 import streamlit as st
-from mlops_tp.config import df
-# ------------- Affichage du rapprot ---------# 
-import streamlit.components.v1 as components
+from config import df
 
 
 # =========== APPLICATION ===================#
@@ -11,22 +13,27 @@ import streamlit.components.v1 as components
 # ===========================================#
 
 def app_stats(df):
-    """
-    Fonction permettant d'afficcher les statistiques descriptives de la dataset
-    """
-    
-    # ------- Eviter l'erreur Unicode ------ #
+    # --- Pour éviter l'erreur Unicode sous Windows ---
     sys.stdout.reconfigure(encoding="utf-8")
 
-    st.set_page_config(page_title="Statistiques", layout="wide")
-    
-    # Analyse statistique avec Ydata
-    profil = ProfileReport(df, title="Breast Cancer Dataset", explorative=True)
-    profile_html = profil.to_html
-    
+    st.set_page_config(page_title="WADI Dashboard", layout="wide")
+
     # --- Titre ---
-    st.title("📊 Statistiques descriptives")
-     
-    # ----- Affichage du rapport ---#
-    components.html(profile_html, height= 1000, scrolling = True)
+    st.title("📊 Statistiques descriptives du dataset WADI")
+
+    # --- Chemin du CSV (relatif au script) ---
+    BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+    # --- Affichage simple ---
+    st.subheader("Aperçu des données (100 premières lignes)")
+    st.dataframe(df.head(100))
+
+    st.subheader("Dimensions du dataset")
+    st.write(f"Lignes : {df.shape[0]}")
+    st.write(f"Colonnes : {df.shape[1]}")
+
+    # Statistiques
+    if st.checkbox("Afficher statistiques descriptives"):
+        st.dataframe(df.describe().T)  # stats numériques
+        st.dataframe(df.isna().sum().to_frame(name="NAs"))
     

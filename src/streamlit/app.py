@@ -1,13 +1,21 @@
+from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).parent.parent / "mlops_tp"))
+
 import streamlit as st
-import mlops_tp
-from mlops_tp.config import df
+from config import df
 from stats import app_stats
 from univbiv import app_univbiv
+from mlops import mlops_app
 
 st.set_page_config(page_title="Projet MLOps")
 
-st.sidebar("Naviguation")
-page = st.sidebar("Aller à :", ["Accueil", "Stats", "Univariée/Bivariée", "Modèle"])
+st.sidebar.title("Naviguation")
+page = st.sidebar.selectbox(
+    "Aller à :",
+    ["Accueil", "Stats", "Univariée/Bivariée", "Modèle"]
+)
 
 if page == "Accueil":
     st.title("Bienvenue sur le Dashboard du projet MLOps")
@@ -31,5 +39,4 @@ elif page == "Univariée/Bivariée":
     app_univbiv(df)
     
 elif page == "Modèle":
-    st.title("Performance et éxecution du modèle de ML")
-    st.write("Contenu à venir...")
+    mlops_app()

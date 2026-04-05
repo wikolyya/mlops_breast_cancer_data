@@ -21,7 +21,7 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.ensemble import RandomForestClassifier
 
 # -- Librairies liées aux métriques  -- #
-from sklearn.metrics import accuracy_score, f1_score 
+from sklearn.metrics import accuracy_score, f1_score, roc_auc_score 
 from datetime import datetime, timezone
 
 # ---- COnfiguration ---- #
@@ -145,6 +145,8 @@ class Trainer:
         metrics = {
             "accuracy": round(float(accuracy_score(y_val, y_pred)), 4),
             "f1_score": round(float(f1_score(y_val, y_pred, average="weighted")), 4),
+            "roc_auc": round(float(roc_auc_score(y_val, y_pred, average="weighted")), 4),
+            "model_type": self.config.get("model_type", "LogisticRegression"),
             "timestamp": datetime.now(timezone.utc).isoformat(),
             "model_version": self.config.get("MODEL_VERSION", "1.0.0")
         }
