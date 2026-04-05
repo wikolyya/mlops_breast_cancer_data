@@ -10,3 +10,7 @@ développée dans le cadre du cours IA et Génie Logiciel MLOps.
 Elle a été créée dans le but de développer un système de diagnostic hautement fiable (accuracy de 86%) du cancer du sein. 
 Cette dataset permet déffectuer des tâches de classfication.
 Elle possède 30 features réelles pour 569 instances. 
+
+
+Lien Render : https://mlops-breast-cancer-data.onrender.com/docs
+Lancer streamlit : streamlit run src\streamlit\app.py
