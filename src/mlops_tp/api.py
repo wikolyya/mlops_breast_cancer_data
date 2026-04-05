@@ -21,7 +21,7 @@ app = FastAPI(
 @app.get("/health", response_model=HealthResponse)
 def health():
     """Vérifie que le service est opérationnel (est "vivant")"""
-    return {"status": "ok"}
+    return {"status": "ok", "version": "test CD"}
 
 
 # -------------------- GET /metadata ---------------
