@@ -39,6 +39,7 @@ class PredictResponse(BaseModel):
 class HealthResponse(BaseModel):
     """"Réponse de GET /health."""
     status: str               # "ok" si opérationnel 
+    version: str = None      # doit afficher "test CD" + est optionnel avec None
 
 
 class MetadataResponse(BaseModel):
