@@ -56,3 +56,25 @@ jobs:
         run: docker build -t mlops-api:${{ github.sha }} .
 
 
+
+
+# ==================== CD : Déploiement sur main ====================
+  deploy:
+    name: Déploiement
+
+    # Ce qui est nécessaire pour que l'exécution se fasse (CI)
+    needs: ci
+    runs-on: ubuntu-latest
+
+    # Déploiement uniquement sur la ùbranche main et lors d'un push (pas de PR)
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+
+
+    # ==== Déclenchement du redéploiement Render ==== #
+    steps:
+      - name: Déclenchement du redéploiement Render
+        run: |
+          curl -X POST "${{ secrets.RENDER_DEPLOY_HOOK_URL }}"
+        # RENDER_DEPLOY_HOOK_URL doit être configuré dans GitHub Secrets
+        # (Settings > Secrets and variables > Actions)
+
