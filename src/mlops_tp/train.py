@@ -20,10 +20,6 @@ from sklearn.pipeline import Pipeline
 from sklearn.linear_model import LogisticRegression
 from sklearn.ensemble import RandomForestClassifier
 
-# Préprocessing
-from sklearn.preprocessing import StandardScaler, OneHotEncoder
-from sklearn.compose import ColumnTransformer
-
 # -- Librairies liées aux métriques  -- #
 from sklearn.metrics import accuracy_score, f1_score 
 from datetime import datetime, timezone
@@ -40,13 +36,6 @@ import mlflow
 import mlflow.sklearn
 
 import joblib
-
-
-
-# ----- TEST ----- #
-import sys
-print("Python version:", sys.version)
-print(sys.executable)
 
 class Trainer:
     """
