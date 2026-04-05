@@ -1,5 +1,8 @@
 {
-    "dataset": "load_breast_cancer",
+    "dataset": {
+        "name": "load_breast_cancer",
+        "source": "sklearn.datasets.load_breast_cancer"
+    },
     "shape": [
         569,
         31
